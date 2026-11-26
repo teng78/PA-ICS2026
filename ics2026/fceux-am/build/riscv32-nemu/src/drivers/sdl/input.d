@@ -1,0 +1,22 @@
+/home/anonymous01/ics2026/fceux-am/build/riscv32-nemu/src/drivers/sdl/input.o: \
+ /home/anonymous01/ics2026/fceux-am/src/drivers/sdl/input.cpp \
+ /home/anonymous01/ics2026/abstract-machine/klib/include/klib-macros.h \
+ /home/anonymous01/ics2026/fceux-am/src/drivers/sdl/main.h \
+ /home/anonymous01/ics2026/fceux-am/src/drivers/sdl/../../driver.h \
+ /home/anonymous01/ics2026/fceux-am/src/drivers/sdl/../../types.h \
+ /home/anonymous01/ics2026/abstract-machine/klib/include/klib.h \
+ /home/anonymous01/ics2026/abstract-machine/am/include/am.h \
+ /home/anonymous01/ics2026/abstract-machine/am/include/arch/riscv.h \
+ /home/anonymous01/ics2026/abstract-machine/am/include/amdev.h \
+ /home/anonymous01/ics2026/fceux-am/src/drivers/sdl/../../git.h \
+ /home/anonymous01/ics2026/fceux-am/src/drivers/sdl/../../utils/md5.h \
+ /home/anonymous01/ics2026/fceux-am/src/drivers/sdl/../../utils/../types.h \
+ /home/anonymous01/ics2026/fceux-am/src/drivers/sdl/../../utils/valuearray.h \
+ /home/anonymous01/ics2026/fceux-am/src/drivers/sdl/../../file.h \
+ /home/anonymous01/ics2026/fceux-am/src/drivers/sdl/../../emufile.h \
+ /home/anonymous01/ics2026/fceux-am/src/drivers/sdl/dface.h \
+ /home/anonymous01/ics2026/fceux-am/src/drivers/sdl/input.h \
+ /home/anonymous01/ics2026/fceux-am/src/drivers/sdl/sdl-video.h \
+ /home/anonymous01/ics2026/fceux-am/src/drivers/sdl/sdl.h \
+ /home/anonymous01/ics2026/fceux-am/src/drivers/sdl/../../fceu.h \
+ /home/anonymous01/ics2026/fceux-am/src/drivers/sdl/keyscan.h

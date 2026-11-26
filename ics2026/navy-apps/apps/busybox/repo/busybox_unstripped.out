@@ -1,0 +1,821 @@
+Output of:
+riscv64-unknown-elf-gcc -U_FORTIFY_SOURCE -O2 -MMD -I/home/anonymous01/ics2026/navy-apps/apps/busybox/include -I/home/anonymous01/ics2026/navy-apps/libs/compiler-rt/include/ -I/home/anonymous01/ics2026/navy-apps/libs/libc/include/ -I/home/anonymous01/ics2026/navy-apps/libs/libos/include/ -static -D__NAVY__ -D__ISA__="riscv32" -D__ISA_RISCV32__ -fno-asynchronous-unwind-tables -fno-builtin -fno-stack-protector -fno-pic -march=rv64g -mcmodel=medany -march=rv32g -mabi=ilp32 -I/home/anonymous01/ics2026/navy-apps/apps/busybox/include/navy/ -D__GLIBC__ -fdata-sections -ffunction-sections -nostdlib -Wold-style-definition -Wl,--no-relax -Wl,-Ttext-segment -Wl,0x40000000 -Wl,-melf32lriscv -o busybox_unstripped -Wl,--sort-common -Wl,--sort-section,alignment -Wl,--gc-sections -Wl,--start-group applets/built-in.o archival/lib.a archival/libarchive/lib.a console-tools/lib.a coreutils/lib.a coreutils/libcoreutils/lib.a debianutils/lib.a klibc-utils/lib.a e2fsprogs/lib.a editors/lib.a findutils/lib.a init/lib.a libbb/lib.a libpwdgrp/lib.a loginutils/lib.a mailutils/lib.a miscutils/lib.a modutils/lib.a networking/lib.a networking/libiproute/lib.a networking/udhcp/lib.a printutils/lib.a procps/lib.a runit/lib.a selinux/lib.a shell/lib.a sysklogd/lib.a util-linux/lib.a util-linux/volume_id/lib.a archival/built-in.o archival/libarchive/built-in.o console-tools/built-in.o coreutils/built-in.o coreutils/libcoreutils/built-in.o debianutils/built-in.o klibc-utils/built-in.o e2fsprogs/built-in.o editors/built-in.o findutils/built-in.o init/built-in.o libbb/built-in.o libpwdgrp/built-in.o loginutils/built-in.o mailutils/built-in.o miscutils/built-in.o modutils/built-in.o networking/built-in.o networking/libiproute/built-in.o networking/udhcp/built-in.o printutils/built-in.o procps/built-in.o runit/built-in.o selinux/built-in.o shell/built-in.o sysklogd/built-in.o util-linux/built-in.o util-linux/volume_id/built-in.o /home/anonymous01/ics2026/navy-apps/libs/compiler-rt/build/compiler-rt-riscv32.a /home/anonymous01/ics2026/navy-apps/libs/libc/build/libc-riscv32.a /home/anonymous01/ics2026/navy-apps/libs/libos/build/libos-riscv32.a -Wl,--end-group -Wl,--start-group -Wl,--end-group -Wl,--warn-common -Wl,-Map,busybox_unstripped.map -Wl,--verbose
+==========
+GNU ld () 2.35.1
+  Supported emulations:
+   elf64lriscv
+   elf32lriscv
+using internal linker script:
+==================================================
+/* Script for -z combreloc */
+/* Copyright (C) 2014-2020 Free Software Foundation, Inc.
+   Copying and distribution of this script, with or without modification,
+   are permitted in any medium without royalty provided the copyright
+   notice and this notice are preserved.  */
+OUTPUT_FORMAT("elf32-littleriscv", "elf32-littleriscv",
+	      "elf32-littleriscv")
+OUTPUT_ARCH(riscv)
+ENTRY(_start)
+SEARCH_DIR("/usr/lib/riscv64-unknown-elf/lib");
+SECTIONS
+{
+  /* Read-only sections, merged into text segment: */
+  PROVIDE (__executable_start = SEGMENT_START("text-segment", 0x10000)); . = SEGMENT_START("text-segment", 0x10000) + SIZEOF_HEADERS;
+  .interp         : { *(.interp) }
+  .note.gnu.build-id  : { *(.note.gnu.build-id) }
+  .hash           : { *(.hash) }
+  .gnu.hash       : { *(.gnu.hash) }
+  .dynsym         : { *(.dynsym) }
+  .dynstr         : { *(.dynstr) }
+  .gnu.version    : { *(.gnu.version) }
+  .gnu.version_d  : { *(.gnu.version_d) }
+  .gnu.version_r  : { *(.gnu.version_r) }
+  .rela.dyn       :
+    {
+      *(.rela.init)
+      *(.rela.text .rela.text.* .rela.gnu.linkonce.t.*)
+      *(.rela.fini)
+      *(.rela.rodata .rela.rodata.* .rela.gnu.linkonce.r.*)
+      *(.rela.data .rela.data.* .rela.gnu.linkonce.d.*)
+      *(.rela.tdata .rela.tdata.* .rela.gnu.linkonce.td.*)
+      *(.rela.tbss .rela.tbss.* .rela.gnu.linkonce.tb.*)
+      *(.rela.ctors)
+      *(.rela.dtors)
+      *(.rela.got)
+      *(.rela.sdata .rela.sdata.* .rela.gnu.linkonce.s.*)
+      *(.rela.sbss .rela.sbss.* .rela.gnu.linkonce.sb.*)
+      *(.rela.sdata2 .rela.sdata2.* .rela.gnu.linkonce.s2.*)
+      *(.rela.sbss2 .rela.sbss2.* .rela.gnu.linkonce.sb2.*)
+      *(.rela.bss .rela.bss.* .rela.gnu.linkonce.b.*)
+      PROVIDE_HIDDEN (__rela_iplt_start = .);
+      *(.rela.iplt)
+      PROVIDE_HIDDEN (__rela_iplt_end = .);
+    }
+  .rela.plt       :
+    {
+      *(.rela.plt)
+    }
+  .init           :
+  {
+    KEEP (*(SORT_NONE(.init)))
+  }
+  .plt            : { *(.plt) }
+  .iplt           : { *(.iplt) }
+  .text           :
+  {
+    *(.text.unlikely .text.*_unlikely .text.unlikely.*)
+    *(.text.exit .text.exit.*)
+    *(.text.startup .text.startup.*)
+    *(.text.hot .text.hot.*)
+    *(SORT(.text.sorted.*))
+    *(.text .stub .text.* .gnu.linkonce.t.*)
+    /* .gnu.warning sections are handled specially by elf.em.  */
+    *(.gnu.warning)
+  }
+  .fini           :
+  {
+    KEEP (*(SORT_NONE(.fini)))
+  }
+  PROVIDE (__etext = .);
+  PROVIDE (_etext = .);
+  PROVIDE (etext = .);
+  .rodata         : { *(.rodata .rodata.* .gnu.linkonce.r.*) }
+  .rodata1        : { *(.rodata1) }
+  .sdata2         :
+  {
+    *(.sdata2 .sdata2.* .gnu.linkonce.s2.*)
+  }
+  .sbss2          : { *(.sbss2 .sbss2.* .gnu.linkonce.sb2.*) }
+  .eh_frame_hdr   : { *(.eh_frame_hdr) *(.eh_frame_entry .eh_frame_entry.*) }
+  .eh_frame       : ONLY_IF_RO { KEEP (*(.eh_frame)) *(.eh_frame.*) }
+  .gcc_except_table   : ONLY_IF_RO { *(.gcc_except_table .gcc_except_table.*) }
+  .gnu_extab   : ONLY_IF_RO { *(.gnu_extab*) }
+  /* These sections are generated by the Sun/Oracle C++ compiler.  */
+  .exception_ranges   : ONLY_IF_RO { *(.exception_ranges*) }
+  /* Adjust the address for the data segment.  We want to adjust up to
+     the same address within the page on the next page up.  */
+  . = DATA_SEGMENT_ALIGN (CONSTANT (MAXPAGESIZE), CONSTANT (COMMONPAGESIZE));
+  /* Exception handling  */
+  .eh_frame       : ONLY_IF_RW { KEEP (*(.eh_frame)) *(.eh_frame.*) }
+  .gnu_extab      : ONLY_IF_RW { *(.gnu_extab) }
+  .gcc_except_table   : ONLY_IF_RW { *(.gcc_except_table .gcc_except_table.*) }
+  .exception_ranges   : ONLY_IF_RW { *(.exception_ranges*) }
+  /* Thread Local Storage sections  */
+  .tdata	  :
+   {
+     PROVIDE_HIDDEN (__tdata_start = .);
+     *(.tdata .tdata.* .gnu.linkonce.td.*)
+   }
+  .tbss		  : { *(.tbss .tbss.* .gnu.linkonce.tb.*) *(.tcommon) }
+  .preinit_array    :
+  {
+    PROVIDE_HIDDEN (__preinit_array_start = .);
+    KEEP (*(.preinit_array))
+    PROVIDE_HIDDEN (__preinit_array_end = .);
+  }
+  .init_array    :
+  {
+    PROVIDE_HIDDEN (__init_array_start = .);
+    KEEP (*(SORT_BY_INIT_PRIORITY(.init_array.*) SORT_BY_INIT_PRIORITY(.ctors.*)))
+    KEEP (*(.init_array EXCLUDE_FILE (*crtbegin.o *crtbegin?.o *crtend.o *crtend?.o ) .ctors))
+    PROVIDE_HIDDEN (__init_array_end = .);
+  }
+  .fini_array    :
+  {
+    PROVIDE_HIDDEN (__fini_array_start = .);
+    KEEP (*(SORT_BY_INIT_PRIORITY(.fini_array.*) SORT_BY_INIT_PRIORITY(.dtors.*)))
+    KEEP (*(.fini_array EXCLUDE_FILE (*crtbegin.o *crtbegin?.o *crtend.o *crtend?.o ) .dtors))
+    PROVIDE_HIDDEN (__fini_array_end = .);
+  }
+  .ctors          :
+  {
+    /* gcc uses crtbegin.o to find the start of
+       the constructors, so we make sure it is
+       first.  Because this is a wildcard, it
+       doesn't matter if the user does not
+       actually link against crtbegin.o; the
+       linker won't look for a file to match a
+       wildcard.  The wildcard also means that it
+       doesn't matter which directory crtbegin.o
+       is in.  */
+    KEEP (*crtbegin.o(.ctors))
+    KEEP (*crtbegin?.o(.ctors))
+    /* We don't want to include the .ctor section from
+       the crtend.o file until after the sorted ctors.
+       The .ctor section from the crtend file contains the
+       end of ctors marker and it must be last */
+    KEEP (*(EXCLUDE_FILE (*crtend.o *crtend?.o ) .ctors))
+    KEEP (*(SORT(.ctors.*)))
+    KEEP (*(.ctors))
+  }
+  .dtors          :
+  {
+    KEEP (*crtbegin.o(.dtors))
+    KEEP (*crtbegin?.o(.dtors))
+    KEEP (*(EXCLUDE_FILE (*crtend.o *crtend?.o ) .dtors))
+    KEEP (*(SORT(.dtors.*)))
+    KEEP (*(.dtors))
+  }
+  .jcr            : { KEEP (*(.jcr)) }
+  .data.rel.ro : { *(.data.rel.ro.local* .gnu.linkonce.d.rel.ro.local.*) *(.data.rel.ro .data.rel.ro.* .gnu.linkonce.d.rel.ro.*) }
+  .dynamic        : { *(.dynamic) }
+  . = DATA_SEGMENT_RELRO_END (0, .);
+  .data           :
+  {
+    __DATA_BEGIN__ = .;
+    *(.data .data.* .gnu.linkonce.d.*)
+    SORT(CONSTRUCTORS)
+  }
+  .data1          : { *(.data1) }
+  .got            : { *(.got.plt) *(.igot.plt) *(.got) *(.igot) }
+  /* We want the small data sections together, so single-instruction offsets
+     can access them all, and initialized data all before uninitialized, so
+     we can shorten the on-disk segment size.  */
+  .sdata          :
+  {
+    __SDATA_BEGIN__ = .;
+    *(.srodata.cst16) *(.srodata.cst8) *(.srodata.cst4) *(.srodata.cst2) *(.srodata .srodata.*)
+    *(.sdata .sdata.* .gnu.linkonce.s.*)
+  }
+  _edata = .; PROVIDE (edata = .);
+  . = .;
+  __bss_start = .;
+  .sbss           :
+  {
+    *(.dynsbss)
+    *(.sbss .sbss.* .gnu.linkonce.sb.*)
+    *(.scommon)
+  }
+  .bss            :
+  {
+   *(.dynbss)
+   *(.bss .bss.* .gnu.linkonce.b.*)
+   *(COMMON)
+   /* Align here to ensure that the .bss section occupies space up to
+      _end.  Align after .bss to ensure correct alignment even if the
+      .bss section disappears because there are no input sections.
+      FIXME: Why do we need it? When there is no .bss section, we do not
+      pad the .data section.  */
+   . = ALIGN(. != 0 ? 32 / 8 : 1);
+  }
+  . = ALIGN(32 / 8);
+  . = SEGMENT_START("ldata-segment", .);
+  . = ALIGN(32 / 8);
+  __BSS_END__ = .;
+    __global_pointer$ = MIN(__SDATA_BEGIN__ + 0x800,
+		            MAX(__DATA_BEGIN__ + 0x800, __BSS_END__ - 0x800));
+  _end = .; PROVIDE (end = .);
+  . = DATA_SEGMENT_END (.);
+  /* Stabs debugging sections.  */
+  .stab          0 : { *(.stab) }
+  .stabstr       0 : { *(.stabstr) }
+  .stab.excl     0 : { *(.stab.excl) }
+  .stab.exclstr  0 : { *(.stab.exclstr) }
+  .stab.index    0 : { *(.stab.index) }
+  .stab.indexstr 0 : { *(.stab.indexstr) }
+  .comment       0 : { *(.comment) }
+  .gnu.build.attributes : { *(.gnu.build.attributes .gnu.build.attributes.*) }
+  /* DWARF debug sections.
+     Symbols in the DWARF debugging sections are relative to the beginning
+     of the section so we begin them at 0.  */
+  /* DWARF 1 */
+  .debug          0 : { *(.debug) }
+  .line           0 : { *(.line) }
+  /* GNU DWARF 1 extensions */
+  .debug_srcinfo  0 : { *(.debug_srcinfo) }
+  .debug_sfnames  0 : { *(.debug_sfnames) }
+  /* DWARF 1.1 and DWARF 2 */
+  .debug_aranges  0 : { *(.debug_aranges) }
+  .debug_pubnames 0 : { *(.debug_pubnames) }
+  /* DWARF 2 */
+  .debug_info     0 : { *(.debug_info .gnu.linkonce.wi.*) }
+  .debug_abbrev   0 : { *(.debug_abbrev) }
+  .debug_line     0 : { *(.debug_line .debug_line.* .debug_line_end) }
+  .debug_frame    0 : { *(.debug_frame) }
+  .debug_str      0 : { *(.debug_str) }
+  .debug_loc      0 : { *(.debug_loc) }
+  .debug_macinfo  0 : { *(.debug_macinfo) }
+  /* SGI/MIPS DWARF 2 extensions */
+  .debug_weaknames 0 : { *(.debug_weaknames) }
+  .debug_funcnames 0 : { *(.debug_funcnames) }
+  .debug_typenames 0 : { *(.debug_typenames) }
+  .debug_varnames  0 : { *(.debug_varnames) }
+  /* DWARF 3 */
+  .debug_pubtypes 0 : { *(.debug_pubtypes) }
+  .debug_ranges   0 : { *(.debug_ranges) }
+  /* DWARF Extension.  */
+  .debug_macro    0 : { *(.debug_macro) }
+  .debug_addr     0 : { *(.debug_addr) }
+  .gnu.attributes 0 : { KEEP (*(.gnu.attributes)) }
+  /DISCARD/ : { *(.note.GNU-stack) *(.gnu_debuglink) *(.gnu.lto_*) }
+}
+
+
+==================================================
+/usr/lib/riscv64-unknown-elf/bin/ld: mode elf32lriscv
+attempt to open applets/built-in.o succeeded
+applets/built-in.o
+attempt to open archival/lib.a succeeded
+archival/lib.a
+attempt to open archival/libarchive/lib.a succeeded
+archival/libarchive/lib.a
+attempt to open console-tools/lib.a succeeded
+console-tools/lib.a
+attempt to open coreutils/lib.a succeeded
+coreutils/lib.a
+attempt to open coreutils/libcoreutils/lib.a succeeded
+coreutils/libcoreutils/lib.a
+attempt to open debianutils/lib.a succeeded
+debianutils/lib.a
+attempt to open klibc-utils/lib.a succeeded
+klibc-utils/lib.a
+attempt to open e2fsprogs/lib.a succeeded
+e2fsprogs/lib.a
+attempt to open editors/lib.a succeeded
+editors/lib.a
+attempt to open findutils/lib.a succeeded
+findutils/lib.a
+attempt to open init/lib.a succeeded
+init/lib.a
+attempt to open libbb/lib.a succeeded
+libbb/lib.a
+attempt to open libpwdgrp/lib.a succeeded
+libpwdgrp/lib.a
+attempt to open loginutils/lib.a succeeded
+loginutils/lib.a
+attempt to open mailutils/lib.a succeeded
+mailutils/lib.a
+attempt to open miscutils/lib.a succeeded
+miscutils/lib.a
+attempt to open modutils/lib.a succeeded
+modutils/lib.a
+attempt to open networking/lib.a succeeded
+networking/lib.a
+attempt to open networking/libiproute/lib.a succeeded
+networking/libiproute/lib.a
+attempt to open networking/udhcp/lib.a succeeded
+networking/udhcp/lib.a
+attempt to open printutils/lib.a succeeded
+printutils/lib.a
+attempt to open procps/lib.a succeeded
+procps/lib.a
+attempt to open runit/lib.a succeeded
+runit/lib.a
+attempt to open selinux/lib.a succeeded
+selinux/lib.a
+attempt to open shell/lib.a succeeded
+shell/lib.a
+attempt to open sysklogd/lib.a succeeded
+sysklogd/lib.a
+attempt to open util-linux/lib.a succeeded
+util-linux/lib.a
+attempt to open util-linux/volume_id/lib.a succeeded
+util-linux/volume_id/lib.a
+attempt to open archival/built-in.o succeeded
+archival/built-in.o
+attempt to open archival/libarchive/built-in.o succeeded
+archival/libarchive/built-in.o
+attempt to open console-tools/built-in.o succeeded
+console-tools/built-in.o
+attempt to open coreutils/built-in.o succeeded
+coreutils/built-in.o
+attempt to open coreutils/libcoreutils/built-in.o succeeded
+coreutils/libcoreutils/built-in.o
+attempt to open debianutils/built-in.o succeeded
+debianutils/built-in.o
+attempt to open klibc-utils/built-in.o succeeded
+klibc-utils/built-in.o
+attempt to open e2fsprogs/built-in.o succeeded
+e2fsprogs/built-in.o
+attempt to open editors/built-in.o succeeded
+editors/built-in.o
+attempt to open findutils/built-in.o succeeded
+findutils/built-in.o
+attempt to open init/built-in.o succeeded
+init/built-in.o
+attempt to open libbb/built-in.o succeeded
+libbb/built-in.o
+attempt to open libpwdgrp/built-in.o succeeded
+libpwdgrp/built-in.o
+attempt to open loginutils/built-in.o succeeded
+loginutils/built-in.o
+attempt to open mailutils/built-in.o succeeded
+mailutils/built-in.o
+attempt to open miscutils/built-in.o succeeded
+miscutils/built-in.o
+attempt to open modutils/built-in.o succeeded
+modutils/built-in.o
+attempt to open networking/built-in.o succeeded
+networking/built-in.o
+attempt to open networking/libiproute/built-in.o succeeded
+networking/libiproute/built-in.o
+attempt to open networking/udhcp/built-in.o succeeded
+networking/udhcp/built-in.o
+attempt to open printutils/built-in.o succeeded
+printutils/built-in.o
+attempt to open procps/built-in.o succeeded
+procps/built-in.o
+attempt to open runit/built-in.o succeeded
+runit/built-in.o
+attempt to open selinux/built-in.o succeeded
+selinux/built-in.o
+attempt to open shell/built-in.o succeeded
+shell/built-in.o
+attempt to open sysklogd/built-in.o succeeded
+sysklogd/built-in.o
+attempt to open util-linux/built-in.o succeeded
+util-linux/built-in.o
+attempt to open util-linux/volume_id/built-in.o succeeded
+util-linux/volume_id/built-in.o
+attempt to open /home/anonymous01/ics2026/navy-apps/libs/compiler-rt/build/compiler-rt-riscv32.a succeeded
+/home/anonymous01/ics2026/navy-apps/libs/compiler-rt/build/compiler-rt-riscv32.a
+attempt to open /home/anonymous01/ics2026/navy-apps/libs/libc/build/libc-riscv32.a succeeded
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/libc-riscv32.a
+attempt to open /home/anonymous01/ics2026/navy-apps/libs/libos/build/libos-riscv32.a succeeded
+/home/anonymous01/ics2026/navy-apps/libs/libos/build/libos-riscv32.a
+/home/anonymous01/ics2026/navy-apps/libs/libos/build/riscv32/src/crt0/start.o
+/home/anonymous01/ics2026/navy-apps/libs/libos/build/riscv32/src/crt0/crt0.o
+archival/lib.a
+archival/libarchive/lib.a
+console-tools/lib.a
+coreutils/lib.a
+coreutils/libcoreutils/lib.a
+debianutils/lib.a
+klibc-utils/lib.a
+e2fsprogs/lib.a
+editors/lib.a
+findutils/lib.a
+init/lib.a
+libbb/lib.a
+(libbb/lib.a)appletlib.o
+(libbb/lib.a)compare_string_array.o
+(libbb/lib.a)concat_path_file.o
+(libbb/lib.a)default_error_retval.o
+(libbb/lib.a)get_last_path_component.o
+(libbb/lib.a)last_char_is.o
+(libbb/lib.a)messages.o
+(libbb/lib.a)perror_msg.o
+(libbb/lib.a)ptr_to_globals.o
+(libbb/lib.a)verror_msg.o
+(libbb/lib.a)xfunc_die.o
+(libbb/lib.a)xfuncs.o
+(libbb/lib.a)xfuncs_printf.o
+(libbb/lib.a)xreadlink.o
+(libbb/lib.a)copyfd.o
+(libbb/lib.a)full_write.o
+(libbb/lib.a)read.o
+(libbb/lib.a)safe_write.o
+(libbb/lib.a)signals.o
+(libbb/lib.a)time.o
+(libbb/lib.a)xgetcwd.o
+(libbb/lib.a)bb_strtonum.o
+libpwdgrp/lib.a
+loginutils/lib.a
+mailutils/lib.a
+miscutils/lib.a
+modutils/lib.a
+networking/lib.a
+networking/libiproute/lib.a
+networking/udhcp/lib.a
+printutils/lib.a
+procps/lib.a
+runit/lib.a
+selinux/lib.a
+shell/lib.a
+sysklogd/lib.a
+util-linux/lib.a
+util-linux/volume_id/lib.a
+archival/built-in.o
+archival/libarchive/built-in.o
+console-tools/built-in.o
+coreutils/built-in.o
+coreutils/libcoreutils/built-in.o
+debianutils/built-in.o
+klibc-utils/built-in.o
+e2fsprogs/built-in.o
+editors/built-in.o
+findutils/built-in.o
+init/built-in.o
+libbb/built-in.o
+libpwdgrp/built-in.o
+loginutils/built-in.o
+mailutils/built-in.o
+miscutils/built-in.o
+modutils/built-in.o
+networking/built-in.o
+networking/libiproute/built-in.o
+networking/udhcp/built-in.o
+printutils/built-in.o
+procps/built-in.o
+runit/built-in.o
+selinux/built-in.o
+shell/built-in.o
+sysklogd/built-in.o
+util-linux/built-in.o
+util-linux/volume_id/built-in.o
+/home/anonymous01/ics2026/navy-apps/libs/compiler-rt/build/compiler-rt-riscv32.a
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/libc-riscv32.a
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/time/lcltime.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/time/strftime.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/time/mktime.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/time/time.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/errno/errno.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/signal/signal.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/misc/init.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/syscalls/sysfork.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/syscalls/sysstat.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/syscalls/syswrite.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/syscalls/syslink.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/syscalls/sysfcntl.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/syscalls/sysfstat.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/syscalls/sysread.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/syscalls/syslseek.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/syscalls/sysunlink.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/syscalls/sysisatty.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/syscalls/sysclose.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/syscalls/sysopen.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/syscalls/sysgettod.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/syscalls/sysgetpid.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/posix/_isatty.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/posix/opendir.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/vasprintf.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/svfprintf.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/vsnprintf.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/fflush.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/rename.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/fclose.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/sscanf.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/fwalk.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/mktemp.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/sniprintf.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/wbuf.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/fileno_u.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/stdio.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/svfscanf.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/fopen.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/reent/gettimeofdayr.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/reent/signalr.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/reent/reent.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/reent/fstatr.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/reent/execr.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/reent/writer.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/reent/lseekr.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/reent/closer.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/reent/openr.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/reent/impure.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/reent/unlinkr.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/reent/linkr.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/reent/readr.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/reent/renamer.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/reent/statr.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/locale/locale.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/locale/timelocal.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/string/strndup.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/string/strcmp.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/string/strchr.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/string/mempcpy.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/string/strncpy.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/string/memmove.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/string/strerror.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/string/strrchr.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/string/strchrnul.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/string/memset.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/string/memchr.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/string/strdup.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/string/memcpy.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/string/strncmp.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/string/strcpy.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/string/strndup_r.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/string/strlen.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/unix/ttyname_r.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/unix/getcwd.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdlib/mstats.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdlib/abs.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdlib/malloc.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdlib/strtoull.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdlib/freer.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdlib/strtoul.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdlib/mbrtowc.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdlib/mallinfor.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdlib/rand.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdlib/mallocr.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdlib/mbtowc_r.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdlib/div.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdlib/getenv.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdlib/mallstatsr.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdlib/exit.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdlib/environ.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdlib/realloc.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdlib/getenv_r.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdlib/labs.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdlib/strtoll.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdlib/mlock.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdlib/malloptr.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdlib/strtol.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdlib/setenv.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdlib/__call_atexit.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdlib/atoi.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdlib/wctomb_r.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdlib/envlock.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/ctype/ctype_.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/ctype/iswspace.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/ctype/iswspace_l.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/time/gettzinfo.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/time/tzcalc_limits.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/time/tzset.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/time/tzset_r.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/time/tzlock.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/time/lcltime_r.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/time/tzvars.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/posix/closedir.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/posix/readdir.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/svfiprintf.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/findfp.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/svfiscanf.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/fseek.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/fseeko.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/ftello.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/sccl.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/wsetup.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/makebuf.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/fiprintf.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/ungetc.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/siscanf.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/flags.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/vfiprintf.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/reent/isattyr.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/reent/sbrkr.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/string/u_strerr.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/string/strdup_r.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdlib/reallocr.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdlib/setenv_r.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/time/gmtime_r.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/time/month_lengths.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/posix/telldir.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/fvwrite.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/fputc.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/putc.o
+/home/anonymous01/ics2026/navy-apps/libs/libos/build/libos-riscv32.a
+/home/anonymous01/ics2026/navy-apps/libs/libos/build/riscv32/src/syscall.o
+archival/lib.a
+archival/libarchive/lib.a
+(archival/libarchive/lib.a)decompress_bunzip2.o
+(archival/libarchive/lib.a)open_transformer.o
+(archival/libarchive/lib.a)decompress_gunzip.o
+console-tools/lib.a
+coreutils/lib.a
+(coreutils/lib.a)basename.o
+(coreutils/lib.a)cat.o
+(coreutils/lib.a)cksum.o
+(coreutils/lib.a)comm.o
+(coreutils/lib.a)cut.o
+(coreutils/lib.a)dirname.o
+(coreutils/lib.a)echo.o
+(coreutils/lib.a)expand.o
+(coreutils/lib.a)expr.o
+(coreutils/lib.a)false.o
+(coreutils/lib.a)fold.o
+(coreutils/lib.a)head.o
+(coreutils/lib.a)nl.o
+(coreutils/lib.a)od.o
+(coreutils/lib.a)paste.o
+(coreutils/lib.a)printenv.o
+(coreutils/lib.a)shuf.o
+(coreutils/lib.a)sleep.o
+(coreutils/lib.a)sum.o
+(coreutils/lib.a)tac.o
+(coreutils/lib.a)tee.o
+(coreutils/lib.a)tr.o
+(coreutils/lib.a)true.o
+(coreutils/lib.a)uniq.o
+(coreutils/lib.a)uudecode.o
+(coreutils/lib.a)wc.o
+(coreutils/lib.a)yes.o
+coreutils/libcoreutils/lib.a
+debianutils/lib.a
+klibc-utils/lib.a
+e2fsprogs/lib.a
+editors/lib.a
+(editors/lib.a)cmp.o
+(editors/lib.a)ed.o
+findutils/lib.a
+init/lib.a
+libbb/lib.a
+(libbb/lib.a)bb_cat.o
+(libbb/lib.a)common_bufsiz.o
+(libbb/lib.a)crc32.o
+(libbb/lib.a)dump.o
+(libbb/lib.a)duration.o
+(libbb/lib.a)fclose_nonstdin.o
+(libbb/lib.a)fflush_stdout_and_exit.o
+(libbb/lib.a)get_line_from_file.o
+(libbb/lib.a)getopt32.o
+(libbb/lib.a)lineedit.o
+(libbb/lib.a)llist.o
+(libbb/lib.a)perror_nomsg_and_die.o
+(libbb/lib.a)print_numbered_lines.o
+(libbb/lib.a)printable.o
+(libbb/lib.a)process_escape_sequence.o
+(libbb/lib.a)read_printf.o
+(libbb/lib.a)safe_poll.o
+(libbb/lib.a)safe_strncpy.o
+(libbb/lib.a)single_argv.o
+(libbb/lib.a)skip_whitespace.o
+(libbb/lib.a)uuencode.o
+(libbb/lib.a)wfopen.o
+(libbb/lib.a)wfopen_input.o
+(libbb/lib.a)xatonum.o
+(libbb/lib.a)xrealloc_vector.o
+(libbb/lib.a)xregcomp.o
+libpwdgrp/lib.a
+loginutils/lib.a
+mailutils/lib.a
+miscutils/lib.a
+modutils/lib.a
+networking/lib.a
+networking/libiproute/lib.a
+networking/udhcp/lib.a
+printutils/lib.a
+procps/lib.a
+runit/lib.a
+selinux/lib.a
+shell/lib.a
+sysklogd/lib.a
+util-linux/lib.a
+util-linux/volume_id/lib.a
+archival/built-in.o
+archival/libarchive/built-in.o
+console-tools/built-in.o
+coreutils/built-in.o
+coreutils/libcoreutils/built-in.o
+debianutils/built-in.o
+klibc-utils/built-in.o
+e2fsprogs/built-in.o
+editors/built-in.o
+findutils/built-in.o
+init/built-in.o
+libbb/built-in.o
+libpwdgrp/built-in.o
+loginutils/built-in.o
+mailutils/built-in.o
+miscutils/built-in.o
+modutils/built-in.o
+networking/built-in.o
+networking/libiproute/built-in.o
+networking/udhcp/built-in.o
+printutils/built-in.o
+procps/built-in.o
+runit/built-in.o
+selinux/built-in.o
+shell/built-in.o
+sysklogd/built-in.o
+util-linux/built-in.o
+util-linux/volume_id/built-in.o
+/home/anonymous01/ics2026/navy-apps/libs/compiler-rt/build/compiler-rt-riscv32.a
+/home/anonymous01/ics2026/navy-apps/libs/compiler-rt/build/riscv32/repo/src/umoddi3.o
+/home/anonymous01/ics2026/navy-apps/libs/compiler-rt/build/riscv32/repo/src/udivmoddi4.o
+/home/anonymous01/ics2026/navy-apps/libs/compiler-rt/build/riscv32/repo/src/clzsi2.o
+/home/anonymous01/ics2026/navy-apps/libs/compiler-rt/build/riscv32/repo/src/udivdi3.o
+/home/anonymous01/ics2026/navy-apps/libs/compiler-rt/build/riscv32/repo/src/ctzsi2.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/libc-riscv32.a
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/platform/setjmp/riscv.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/syscalls/syswait.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/search/qsort.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/posix/regerror.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/posix/creat.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/posix/regcomp.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/posix/collate.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/posix/collcmp.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/posix/regfree.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/posix/regexec.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/fdopen.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/freopen.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/putc_u.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/sprintf.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/fgets_u.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/fread.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/fputs_u.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/refill.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/printf.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/setbuf.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/fwrite.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/fprintf.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/getc_u.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/puts.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/setvbuf.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/string/strsep.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/string/strcoll.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/string/stpcpy.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/string/strtok_r.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/string/strncasecmp.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/string/strcat.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/string/memcmp.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/string/strcspn.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/unix/dirname.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdlib/assert.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdlib/getopt.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdlib/reallocf.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/vfprintf.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/fputs.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdio/rget.o
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/riscv32/src/stdlib/abort.o
+/home/anonymous01/ics2026/navy-apps/libs/libos/build/libos-riscv32.a
+archival/lib.a
+archival/libarchive/lib.a
+console-tools/lib.a
+coreutils/lib.a
+coreutils/libcoreutils/lib.a
+debianutils/lib.a
+klibc-utils/lib.a
+e2fsprogs/lib.a
+editors/lib.a
+findutils/lib.a
+init/lib.a
+libbb/lib.a
+libpwdgrp/lib.a
+loginutils/lib.a
+mailutils/lib.a
+miscutils/lib.a
+modutils/lib.a
+networking/lib.a
+networking/libiproute/lib.a
+networking/udhcp/lib.a
+printutils/lib.a
+procps/lib.a
+runit/lib.a
+selinux/lib.a
+shell/lib.a
+sysklogd/lib.a
+util-linux/lib.a
+util-linux/volume_id/lib.a
+archival/built-in.o
+archival/libarchive/built-in.o
+console-tools/built-in.o
+coreutils/built-in.o
+coreutils/libcoreutils/built-in.o
+debianutils/built-in.o
+klibc-utils/built-in.o
+e2fsprogs/built-in.o
+editors/built-in.o
+findutils/built-in.o
+init/built-in.o
+libbb/built-in.o
+libpwdgrp/built-in.o
+loginutils/built-in.o
+mailutils/built-in.o
+miscutils/built-in.o
+modutils/built-in.o
+networking/built-in.o
+networking/libiproute/built-in.o
+networking/udhcp/built-in.o
+printutils/built-in.o
+procps/built-in.o
+runit/built-in.o
+selinux/built-in.o
+shell/built-in.o
+sysklogd/built-in.o
+util-linux/built-in.o
+util-linux/volume_id/built-in.o
+/home/anonymous01/ics2026/navy-apps/libs/compiler-rt/build/compiler-rt-riscv32.a
+/home/anonymous01/ics2026/navy-apps/libs/libc/build/libc-riscv32.a
+/home/anonymous01/ics2026/navy-apps/libs/libos/build/libos-riscv32.a

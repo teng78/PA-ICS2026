@@ -1,0 +1,31 @@
+/home/anonymous01/ics2026/navy-apps/libs/libam/build/riscv32/./src/trm.o: \
+ /home/anonymous01/ics2026/navy-apps/libs/libam/src/trm.cpp \
+ /home/anonymous01/ics2026/navy-apps/libs/libam/include/am.h \
+ /home/anonymous01/ics2026/navy-apps/libs/libam/include/am-origin.h \
+ /home/anonymous01/ics2026/navy-apps/libs/libc/include/stdint.h \
+ /home/anonymous01/ics2026/navy-apps/libs/libc/include/machine/_default_types.h \
+ /home/anonymous01/ics2026/navy-apps/libs/libc/include/sys/features.h \
+ /home/anonymous01/ics2026/navy-apps/libs/libc/include/_newlib_version.h \
+ /home/anonymous01/ics2026/navy-apps/libs/libc/include/sys/_intsup.h \
+ /home/anonymous01/ics2026/navy-apps/libs/libc/include/sys/_stdint.h \
+ /home/anonymous01/ics2026/navy-apps/libs/libam/include/navy.h \
+ /home/anonymous01/ics2026/navy-apps/libs/libc/include/stdio.h \
+ /home/anonymous01/ics2026/navy-apps/libs/libc/include/_ansi.h \
+ /home/anonymous01/ics2026/navy-apps/libs/libc/include/newlib.h \
+ /home/anonymous01/ics2026/navy-apps/libs/libc/include/sys/config.h \
+ /home/anonymous01/ics2026/navy-apps/libs/libc/include/machine/ieeefp.h \
+ /home/anonymous01/ics2026/navy-apps/libs/libc/include/sys/cdefs.h \
+ /home/anonymous01/ics2026/navy-apps/libs/libc/include/sys/reent.h \
+ /home/anonymous01/ics2026/navy-apps/libs/libc/include/_ansi.h \
+ /home/anonymous01/ics2026/navy-apps/libs/libc/include/sys/_types.h \
+ /home/anonymous01/ics2026/navy-apps/libs/libc/include/machine/_types.h \
+ /home/anonymous01/ics2026/navy-apps/libs/libc/include/sys/lock.h \
+ /home/anonymous01/ics2026/navy-apps/libs/libc/include/sys/types.h \
+ /home/anonymous01/ics2026/navy-apps/libs/libc/include/sys/_pthreadtypes.h \
+ /home/anonymous01/ics2026/navy-apps/libs/libc/include/machine/types.h \
+ /home/anonymous01/ics2026/navy-apps/libs/libc/include/sys/stdio.h \
+ /home/anonymous01/ics2026/navy-apps/libs/libam/include/amdev.h \
+ /home/anonymous01/ics2026/navy-apps/libs/libc/include/unistd.h \
+ /home/anonymous01/ics2026/navy-apps/libs/libc/include/sys/unistd.h \
+ /home/anonymous01/ics2026/navy-apps/libs/libc/include/stdlib.h \
+ /home/anonymous01/ics2026/navy-apps/libs/libc/include/machine/stdlib.h

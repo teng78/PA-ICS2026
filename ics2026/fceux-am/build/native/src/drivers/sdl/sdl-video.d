@@ -1,0 +1,27 @@
+/home/anonymous01/ics2026/fceux-am/build/native/src/drivers/sdl/sdl-video.o: \
+ /home/anonymous01/ics2026/fceux-am/src/drivers/sdl/sdl-video.cpp \
+ /home/anonymous01/ics2026/abstract-machine/klib/include/klib-macros.h \
+ /home/anonymous01/ics2026/fceux-am/src/drivers/sdl/sdl.h \
+ /home/anonymous01/ics2026/fceux-am/src/drivers/sdl/main.h \
+ /home/anonymous01/ics2026/fceux-am/src/drivers/sdl/../../driver.h \
+ /home/anonymous01/ics2026/fceux-am/src/drivers/sdl/../../types.h \
+ /home/anonymous01/ics2026/abstract-machine/klib/include/klib.h \
+ /home/anonymous01/ics2026/abstract-machine/am/include/am.h \
+ /home/anonymous01/ics2026/abstract-machine/am/include/arch/native.h \
+ /home/anonymous01/ics2026/abstract-machine/am/include/amdev.h \
+ /home/anonymous01/ics2026/fceux-am/src/drivers/sdl/../../git.h \
+ /home/anonymous01/ics2026/fceux-am/src/drivers/sdl/../../utils/md5.h \
+ /home/anonymous01/ics2026/fceux-am/src/drivers/sdl/../../utils/../types.h \
+ /home/anonymous01/ics2026/fceux-am/src/drivers/sdl/../../utils/valuearray.h \
+ /home/anonymous01/ics2026/fceux-am/src/drivers/sdl/../../file.h \
+ /home/anonymous01/ics2026/fceux-am/src/drivers/sdl/../../emufile.h \
+ /home/anonymous01/ics2026/fceux-am/src/drivers/sdl/dface.h \
+ /home/anonymous01/ics2026/fceux-am/src/drivers/sdl/input.h \
+ /home/anonymous01/ics2026/fceux-am/src/drivers/sdl/../common/vidblit.h \
+ /home/anonymous01/ics2026/fceux-am/src/drivers/sdl/../../fceu.h \
+ /home/anonymous01/ics2026/fceux-am/src/drivers/sdl/../../version.h \
+ /home/anonymous01/ics2026/fceux-am/src/drivers/sdl/../../video.h \
+ /home/anonymous01/ics2026/fceux-am/src/drivers/sdl/../../utils/memory.h \
+ /home/anonymous01/ics2026/fceux-am/src/drivers/sdl/sdl-icon.h \
+ /home/anonymous01/ics2026/fceux-am/src/drivers/sdl/sdl-video.h \
+ /home/anonymous01/ics2026/fceux-am/src/drivers/sdl/../../config.h

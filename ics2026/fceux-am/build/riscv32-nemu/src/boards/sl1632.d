@@ -1,0 +1,23 @@
+/home/anonymous01/ics2026/fceux-am/build/riscv32-nemu/src/boards/sl1632.o: \
+ /home/anonymous01/ics2026/fceux-am/src/boards/sl1632.cpp \
+ /home/anonymous01/ics2026/fceux-am/src/boards/mapinc.h \
+ /home/anonymous01/ics2026/fceux-am/src/boards/../types.h \
+ /home/anonymous01/ics2026/abstract-machine/klib/include/klib.h \
+ /home/anonymous01/ics2026/abstract-machine/am/include/am.h \
+ /home/anonymous01/ics2026/abstract-machine/am/include/arch/riscv.h \
+ /home/anonymous01/ics2026/abstract-machine/am/include/amdev.h \
+ /home/anonymous01/ics2026/fceux-am/src/boards/../utils/memory.h \
+ /home/anonymous01/ics2026/fceux-am/src/boards/../x6502.h \
+ /home/anonymous01/ics2026/fceux-am/src/boards/../x6502struct.h \
+ /home/anonymous01/ics2026/fceux-am/src/boards/../fceu.h \
+ /home/anonymous01/ics2026/fceux-am/src/boards/../types.h \
+ /home/anonymous01/ics2026/fceux-am/src/boards/../git.h \
+ /home/anonymous01/ics2026/fceux-am/src/boards/../utils/md5.h \
+ /home/anonymous01/ics2026/fceux-am/src/boards/../utils/../types.h \
+ /home/anonymous01/ics2026/fceux-am/src/boards/../utils/valuearray.h \
+ /home/anonymous01/ics2026/fceux-am/src/boards/../ppu.h \
+ /home/anonymous01/ics2026/fceux-am/src/boards/../sound.h \
+ /home/anonymous01/ics2026/fceux-am/src/boards/../state.h \
+ /home/anonymous01/ics2026/fceux-am/src/boards/../cart.h \
+ /home/anonymous01/ics2026/fceux-am/src/boards/../unif.h \
+ /home/anonymous01/ics2026/fceux-am/src/boards/mmc3.h
