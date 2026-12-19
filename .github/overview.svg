@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="title desc">
+<title id="title">ICS PA 2026 · 从指令执行到分时多任务</title>
+<desc id="desc">Navy-apps、Nanos-lite、Abstract Machine 和 NEMU 四层共同支撑用户程序。</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2=".35"><stop stop-color="#171e32"/><stop offset="1" stop-color="#303b54"/></linearGradient>
+  <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".65" stop-color="white"/></linearGradient>
+  <mask id="area"><rect x="390" width="810" height="300" fill="url(#fade)"/></mask>
+  <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse">
+<path d="M0 25V0H25" stroke="#f6e8cb" stroke-width="1.5" fill="none" />
+</pattern>
+</defs>
+<rect width="1200" height="300" fill="url(#bg)"/>
+<rect width="1200" height="300" fill="url(#grid)" opacity="0.12" mask="url(#area)"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(56 44)">
+<path d="M5 4H27V26H5ZM11 10H21V20H11ZM10 0V4M16 0V4M22 0V4M10 26V30M16 26V30M22 26V30M1 9H5M1 15H5M1 21H5M27 9H31M27 15H31M27 21H31" stroke="#fcb374" stroke-width="2.8" fill="none" />
+</g>
+<text x="107" y="66" fill="#fcb374" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="700" letter-spacing="2.4" text-anchor="start" >RISC-V  /  RV32</text>
+<text x="51" y="175" fill="#fff4db" font-family="Inter, 'Segoe UI', Arial, 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif" font-size="79" font-weight="700" letter-spacing="-3" text-anchor="start" >ICS PA 2026</text>
+<text x="57" y="240" fill="#f6e8cb" font-family="Inter, 'Segoe UI', Arial, 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif" font-size="30" font-weight="600" letter-spacing="1.1" text-anchor="start" >从指令执行到分时多任务</text>
+<path d="M642 226v11l149 47 149 -47v-11" stroke="#73bad5" stroke-width="1.4" fill="#192f45" />
+<path d="M791 273v11" stroke="#73bad5" stroke-width="1.4" fill="none" />
+<path d="M642 226l149 -47 149 47 -149 47Z" stroke="#73bad5" stroke-width="1.7" fill="#2f6285" />
+<path d="M749 260.8 v7" stroke="#73bad5" stroke-width="2.5" fill="none" />
+<path d="M735 256.4 v7" stroke="#73bad5" stroke-width="2.5" fill="none" />
+<path d="M721 251.9 v7" stroke="#73bad5" stroke-width="2.5" fill="none" />
+<path d="M707 247.5 v7" stroke="#73bad5" stroke-width="2.5" fill="none" />
+<path d="M693 243.1 v7" stroke="#73bad5" stroke-width="2.5" fill="none" />
+<path d="M679 238.7 v7" stroke="#73bad5" stroke-width="2.5" fill="none" />
+<path d="M833 260.8 v7" stroke="#73bad5" stroke-width="2.5" fill="none" />
+<path d="M847 256.4 v7" stroke="#73bad5" stroke-width="2.5" fill="none" />
+<path d="M861 251.9 v7" stroke="#73bad5" stroke-width="2.5" fill="none" />
+<path d="M875 247.5 v7" stroke="#73bad5" stroke-width="2.5" fill="none" />
+<path d="M889 243.1 v7" stroke="#73bad5" stroke-width="2.5" fill="none" />
+<path d="M903 238.7 v7" stroke="#73bad5" stroke-width="2.5" fill="none" />
+<path d="M730 249.0l32 -10.1 -11 -3.5 37 -12" stroke="#73bad5" stroke-width="1.4" fill="none" opacity=".8"/>
+<path d="M740 252.2l32 -10.1 -11 -3.5 37 -12" stroke="#73bad5" stroke-width="1.4" fill="none" opacity=".8"/>
+<path d="M750 255.3l32 -10.1 -11 -3.5 37 -12" stroke="#73bad5" stroke-width="1.4" fill="none" opacity=".8"/>
+<path d="M919 243L949 226H966" stroke="#73bad5" stroke-width="1.5" fill="none" />
+<circle cx="966" cy="226" r="3" fill="#73bad5" stroke="none" stroke-width="1" />
+<text x="982" y="233" fill="#fff4db" font-family="Inter, 'Segoe UI', Arial, 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif" font-size="21" font-weight="600" letter-spacing="0" text-anchor="start" >NEMU</text>
+<path d="M642 171v11l149 47 149 -47v-11" stroke="#97e5d0" stroke-width="1.4" fill="#192f45" />
+<path d="M791 218v11" stroke="#97e5d0" stroke-width="1.4" fill="none" />
+<path d="M642 171l149 -47 149 47 -149 47Z" stroke="#97e5d0" stroke-width="1.7" fill="#287776" />
+<path d="M749 205.8 v7" stroke="#97e5d0" stroke-width="2.5" fill="none" />
+<path d="M735 201.4 v7" stroke="#97e5d0" stroke-width="2.5" fill="none" />
+<path d="M721 196.9 v7" stroke="#97e5d0" stroke-width="2.5" fill="none" />
+<path d="M707 192.5 v7" stroke="#97e5d0" stroke-width="2.5" fill="none" />
+<path d="M693 188.1 v7" stroke="#97e5d0" stroke-width="2.5" fill="none" />
+<path d="M679 183.7 v7" stroke="#97e5d0" stroke-width="2.5" fill="none" />
+<path d="M833 205.8 v7" stroke="#97e5d0" stroke-width="2.5" fill="none" />
+<path d="M847 201.4 v7" stroke="#97e5d0" stroke-width="2.5" fill="none" />
+<path d="M861 196.9 v7" stroke="#97e5d0" stroke-width="2.5" fill="none" />
+<path d="M875 192.5 v7" stroke="#97e5d0" stroke-width="2.5" fill="none" />
+<path d="M889 188.1 v7" stroke="#97e5d0" stroke-width="2.5" fill="none" />
+<path d="M903 183.7 v7" stroke="#97e5d0" stroke-width="2.5" fill="none" />
+<path d="M730 194.0l32 -10.1 -11 -3.5 37 -12" stroke="#97e5d0" stroke-width="1.4" fill="none" opacity=".8"/>
+<path d="M740 197.2l32 -10.1 -11 -3.5 37 -12" stroke="#97e5d0" stroke-width="1.4" fill="none" opacity=".8"/>
+<path d="M750 200.3l32 -10.1 -11 -3.5 37 -12" stroke="#97e5d0" stroke-width="1.4" fill="none" opacity=".8"/>
+<path d="M919 188L949 171H966" stroke="#97e5d0" stroke-width="1.5" fill="none" />
+<circle cx="966" cy="171" r="3" fill="#97e5d0" stroke="none" stroke-width="1" />
+<text x="982" y="178" fill="#fff4db" font-family="Inter, 'Segoe UI', Arial, 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif" font-size="21" font-weight="600" letter-spacing="0" text-anchor="start" >Abstract Machine</text>
+<path d="M642 116v11l149 47 149 -47v-11" stroke="#f7c07d" stroke-width="1.4" fill="#192f45" />
+<path d="M791 163v11" stroke="#f7c07d" stroke-width="1.4" fill="none" />
+<path d="M642 116l149 -47 149 47 -149 47Z" stroke="#f7c07d" stroke-width="1.7" fill="#a35930" />
+<path d="M749 150.8 v7" stroke="#f7c07d" stroke-width="2.5" fill="none" />
+<path d="M735 146.4 v7" stroke="#f7c07d" stroke-width="2.5" fill="none" />
+<path d="M721 141.9 v7" stroke="#f7c07d" stroke-width="2.5" fill="none" />
+<path d="M707 137.5 v7" stroke="#f7c07d" stroke-width="2.5" fill="none" />
+<path d="M693 133.1 v7" stroke="#f7c07d" stroke-width="2.5" fill="none" />
+<path d="M679 128.7 v7" stroke="#f7c07d" stroke-width="2.5" fill="none" />
+<path d="M833 150.8 v7" stroke="#f7c07d" stroke-width="2.5" fill="none" />
+<path d="M847 146.4 v7" stroke="#f7c07d" stroke-width="2.5" fill="none" />
+<path d="M861 141.9 v7" stroke="#f7c07d" stroke-width="2.5" fill="none" />
+<path d="M875 137.5 v7" stroke="#f7c07d" stroke-width="2.5" fill="none" />
+<path d="M889 133.1 v7" stroke="#f7c07d" stroke-width="2.5" fill="none" />
+<path d="M903 128.7 v7" stroke="#f7c07d" stroke-width="2.5" fill="none" />
+<path d="M730 139.0l32 -10.1 -11 -3.5 37 -12" stroke="#f7c07d" stroke-width="1.4" fill="none" opacity=".8"/>
+<path d="M740 142.2l32 -10.1 -11 -3.5 37 -12" stroke="#f7c07d" stroke-width="1.4" fill="none" opacity=".8"/>
+<path d="M750 145.3l32 -10.1 -11 -3.5 37 -12" stroke="#f7c07d" stroke-width="1.4" fill="none" opacity=".8"/>
+<path d="M919 133L949 116H966" stroke="#f7c07d" stroke-width="1.5" fill="none" />
+<circle cx="966" cy="116" r="3" fill="#f7c07d" stroke="none" stroke-width="1" />
+<text x="982" y="123" fill="#fff4db" font-family="Inter, 'Segoe UI', Arial, 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif" font-size="21" font-weight="600" letter-spacing="0" text-anchor="start" >Nanos-lite</text>
+<path d="M642 61v11l149 47 149 -47v-11" stroke="#ffdb9c" stroke-width="1.4" fill="#192f45" />
+<path d="M791 108v11" stroke="#ffdb9c" stroke-width="1.4" fill="none" />
+<path d="M642 61l149 -47 149 47 -149 47Z" stroke="#ffdb9c" stroke-width="1.7" fill="#d7773a" />
+<path d="M749 95.8 v7" stroke="#ffdb9c" stroke-width="2.5" fill="none" />
+<path d="M735 91.4 v7" stroke="#ffdb9c" stroke-width="2.5" fill="none" />
+<path d="M721 87.0 v7" stroke="#ffdb9c" stroke-width="2.5" fill="none" />
+<path d="M707 82.5 v7" stroke="#ffdb9c" stroke-width="2.5" fill="none" />
+<path d="M693 78.1 v7" stroke="#ffdb9c" stroke-width="2.5" fill="none" />
+<path d="M679 73.7 v7" stroke="#ffdb9c" stroke-width="2.5" fill="none" />
+<path d="M833 95.8 v7" stroke="#ffdb9c" stroke-width="2.5" fill="none" />
+<path d="M847 91.4 v7" stroke="#ffdb9c" stroke-width="2.5" fill="none" />
+<path d="M861 87.0 v7" stroke="#ffdb9c" stroke-width="2.5" fill="none" />
+<path d="M875 82.5 v7" stroke="#ffdb9c" stroke-width="2.5" fill="none" />
+<path d="M889 78.1 v7" stroke="#ffdb9c" stroke-width="2.5" fill="none" />
+<path d="M903 73.7 v7" stroke="#ffdb9c" stroke-width="2.5" fill="none" />
+<path d="M730 84.0l32 -10.1 -11 -3.5 37 -12" stroke="#ffdb9c" stroke-width="1.4" fill="none" opacity=".8"/>
+<path d="M740 87.2l32 -10.1 -11 -3.5 37 -12" stroke="#ffdb9c" stroke-width="1.4" fill="none" opacity=".8"/>
+<path d="M750 90.3l32 -10.1 -11 -3.5 37 -12" stroke="#ffdb9c" stroke-width="1.4" fill="none" opacity=".8"/>
+<path d="M919 78L949 61H966" stroke="#ffdb9c" stroke-width="1.5" fill="none" />
+<circle cx="966" cy="61" r="3" fill="#ffdb9c" stroke="none" stroke-width="1" />
+<text x="982" y="68" fill="#fff4db" font-family="Inter, 'Segoe UI', Arial, 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif" font-size="21" font-weight="600" letter-spacing="0" text-anchor="start" >Navy-apps</text>
+<path d="M714 58v8l77 24 77 -24v-8" stroke="#ffe3b5" stroke-width="1.4" fill="#232738" />
+<path d="M791 82v8" stroke="#ffe3b5" stroke-width="1.4" fill="none" />
+<path d="M714 58l77 -24 77 24 -77 24Z" stroke="#ffe3b5" stroke-width="1.7" fill="#25374a" />
+<path d="M732 56.0l13 4.2m45 14.4l14 4.5" stroke="#efbc7d" stroke-width="2.4" fill="none" />
+<path d="M744 52.2l13 4.2m45 14.4l14 4.5" stroke="#efbc7d" stroke-width="2.4" fill="none" />
+<path d="M756 48.4l13 4.2m45 14.4l14 4.5" stroke="#efbc7d" stroke-width="2.4" fill="none" />
+<path d="M768 44.6l13 4.2m45 14.4l14 4.5" stroke="#efbc7d" stroke-width="2.4" fill="none" />
+<path d="M780 40.8l13 4.2m45 14.4l14 4.5" stroke="#efbc7d" stroke-width="2.4" fill="none" />
+<circle cx="696" cy="53" r="3.5" fill="#f5dbaf" stroke="none" stroke-width="1" />
+<circle cx="696" cy="69" r="3.5" fill="#f5dbaf" stroke="none" stroke-width="1" />
+<circle cx="886" cy="53" r="3.5" fill="#f5dbaf" stroke="none" stroke-width="1" />
+<circle cx="886" cy="69" r="3.5" fill="#f5dbaf" stroke="none" stroke-width="1" />
+<path d="M766 55l24 -8 26 8 -26 8Z" stroke="#ffdda1" stroke-width="1.6" fill="#f39d56" />
+</g>
+</svg>

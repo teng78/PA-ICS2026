@@ -1,21 +1,22 @@
-# ICS PA 2026：从指令执行到分时多任务
+[![ICS PA 2026 · 从 Navy-apps、Nanos-lite、Abstract Machine 到 NEMU 的系统分层](.github/overview.svg)](docs/PA_REVIEW.md)
 
-我是南京大学 2025 级匡亚明学院计算机方向的一名本科生。这份仓库整理了我在 ICS PA 2026 中完成的 RISC-V 32 教学系统工程、PA0–PA4 实验报告，以及随项目保存的中文教材。
+**按下 F2，模拟机怎样切换到另一个程序？** 在 ICS PA 2026 的 32 位 RISC-V 教学系统中，可以从[键盘事件](ics2026/nanos-lite/src/device.c)一路追到[进程调度](ics2026/nanos-lite/src/proc.c)、寄存器恢复和地址空间切换。
 
-我沿着教材，从简易调试器和指令执行开始，逐步补齐运行时、设备、异常处理、系统调用、文件系统、分页与抢占式调度。最终工程把 NEMU、Abstract Machine、Nanos-lite 和 Navy-apps 连接起来，让用户程序在模拟机上运行。
+我是南京大学 2025 级匡亚明学院计算机方向的本科生。这里收录了我在课程框架上完成的实验工程、PA0–PA4 脱敏报告和中文教材。
 
-**[阅读完整的项目综述与感想](docs/PA_REVIEW.md)**
+**[读我的实验回顾](docs/PA_REVIEW.md)** · [看完整工程](ics2026/) · [中文教材 · 391 页](ICS_PA_2026_中文翻译版.pdf) · [公开版本说明](PUBLICATION_NOTES.md)
 
-## 内容导航
+## 按实验阶段阅读
 
-| 内容 | 位置 |
-| --- | --- |
-| 完整工程工作树与原有构建产物 | [`ics2026/`](ics2026/) |
-| PA0–PA4 报告（已脱敏） | [`reports/`](reports/) |
-| 中文教材（391 页） | [ICS PA 2026](ICS_PA_2026_中文翻译版.pdf) |
-| 第一人称综述与感想 | [`docs/PA_REVIEW.md`](docs/PA_REVIEW.md) |
-| 公开版本整理说明 | [`PUBLICATION_NOTES.md`](PUBLICATION_NOTES.md) |
-| 原交付说明的脱敏存档 | [`docs/ORIGINAL_DELIVERY_NOTES.md`](docs/ORIGINAL_DELIVERY_NOTES.md) |
+| 实验报告 | 要解决的问题 | 源码入口 |
+| --- | --- | --- |
+| [PA0](reports/PA0.pdf) | 如何准备实验环境？ | [工程说明](ics2026/README.md) |
+| [PA1](reports/PA1.pdf) | 怎么单步执行并观察机器状态？ | [简易调试器](ics2026/nemu/src/monitor/sdb/sdb.c) |
+| [PA2](reports/PA2.pdf) | 一条 RV32 指令怎样改变寄存器和内存？ | [指令译码与执行](ics2026/nemu/src/isa/riscv32/inst.c) |
+| [PA3](reports/PA3.pdf) | 用户程序怎样装入内存、调用系统服务？ | [ELF 装载](ics2026/nanos-lite/src/loader.c) · [系统调用](ics2026/nanos-lite/src/syscall.c) |
+| [PA4](reports/PA4.pdf) | 多个进程如何共享 CPU 并切换地址空间？ | [进程调度](ics2026/nanos-lite/src/proc.c) · [地址翻译](ics2026/nemu/src/isa/riscv32/system/mmu.c) |
+
+[全部报告](reports/) · [原交付说明（已脱敏）](docs/ORIGINAL_DELIVERY_NOTES.md)
 
 ## 系统结构
 
@@ -26,8 +27,6 @@ flowchart TB
     am --> nemu["NEMU：RISC-V 32、内存、异常、设备"]
     nemu --> host["GNU/Linux 宿主环境"]
 ```
-
-PA1 为客户程序建立表达式求值、单步执行与监视点等观察工具。PA2 完善指令、klib 和输入输出。PA3 引入异常上下文、ELF 装载与操作系统服务。PA4 将地址空间、内核栈和时钟中断结合起来，实现多个用户程序的切换。
 
 默认展示模式加载 PAL、Flappy Bird、NSlider 和后台 Hello，F1/F2/F3 选择前台程序。最终代码中的调度策略每 20 次调度选择一次后台进程，其余选择前台进程。详见 [`proc.c`](ics2026/nanos-lite/src/proc.c)。
 
