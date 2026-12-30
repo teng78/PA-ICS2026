@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">ICS PA 2026 中文教材阶段索引</title>
+  <desc id="desc">从第 9 页至第 337 页，按各阶段实际页数绘制。PA0 环境 9 至 44，PA1 调试器 45 至 104，PA2 指令和设备 105 至 187，PA3 批处理 188 至 253，PA4 分时多任务 254 至 337。</desc>
+  <rect width="800" height="300" rx="12" fill="#192337"/>
+  <!-- The scale covers pages 9 through 337 at one unit per page. -->
+  <g transform="translate(263 0)">
+    <g stroke="#344660" stroke-width="16">
+      <path d="M0 40H329 M0 95H329 M0 150H329 M0 205H329 M0 260H329"/>
+    </g>
+    <path d="M36 40V95 M96 95V150 M179 150V205 M245 205V260" stroke="#b2c9dc" stroke-dasharray="4 4" stroke-width="2"/>
+    <g stroke-width="16">
+      <path d="M0 40H36" stroke="#ffb679"/>
+      <path d="M36 95H96" stroke="#f7d391"/>
+      <path d="M96 150H179" stroke="#92dec9"/>
+      <path d="M179 205H245" stroke="#83c3f1"/>
+      <path d="M245 260H329" stroke="#c2b1fc"/>
+    </g>
+  </g>
+  <g font-family="Consolas, 'Liberation Mono', monospace" font-size="31" font-weight="bold">
+    <text x="22" y="50" fill="#ffb679">PA0</text>
+    <text x="22" y="105" fill="#f7d391">PA1</text>
+    <text x="22" y="160" fill="#92dec9">PA2</text>
+    <text x="22" y="215" fill="#83c3f1">PA3</text>
+    <text x="22" y="270" fill="#c2b1fc">PA4</text>
+  </g>
+  <g font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#fff5df" font-size="29">
+    <text x="97" y="50">开发环境</text>
+    <text x="97" y="105">简易调试器</text>
+    <text x="97" y="160">指令与设备</text>
+    <text x="97" y="215">批处理系统</text>
+    <text x="97" y="270">分时多任务</text>
+    <g text-anchor="end" fill="#edf3fc">
+      <text x="778" y="50">9–44 页</text>
+      <text x="778" y="105">45–104 页</text>
+      <text x="778" y="160">105–187 页</text>
+      <text x="778" y="215">188–253 页</text>
+      <text x="778" y="270">254–337 页</text>
+    </g>
+  </g>
+</svg>
