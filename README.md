@@ -4,7 +4,7 @@
 
 我是南京大学 2025 级匡亚明学院计算机方向的本科生。这里收录了我在课程框架上完成的实验工程、PA0–PA4 脱敏报告和中文教材。
 
-**[读我的实验回顾](docs/PA_REVIEW.md)** · [看完整工程](ics2026/) · [中文教材 · 391 页](ICS_PA_2026_中文翻译版.pdf) · [公开版本说明](PUBLICATION_NOTES.md)
+**[读我的实验回顾](docs/PA_REVIEW.md)** · [看完整工程](ics2026/) · [南京大学 PA 原教材（在线）](https://nju-projectn.github.io/ics-pa-gitbook/ics2026/) · [中文译本（PDF，391 页）](ICS_PA_2026_中文翻译版.pdf) · [公开版本说明](PUBLICATION_NOTES.md)
 
 ## 按实验阶段阅读
 
